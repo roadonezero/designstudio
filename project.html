@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>밍꾸쟁꾸 | PROJECT</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', 'Pretendard', sans-serif;
+      color: #1a1a1a;
+      line-height: 1.5;
+      background: #fff;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Nav ── */
+    nav:not(.drawer-menu) {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 102px;
+      z-index: 100;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1860px;
+      padding: 0 30px;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo { display: inline-flex; align-items: center; }
+    .nav-logo img { height: 24px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 100px; }
+    .nav-links { display: flex; gap: 80px; list-style: none; }
+    .nav-links a {
+      font-size: 18px;
+      font-weight: 500;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+      transition: opacity 0.3s;
+    }
+    .nav-links a:hover { opacity: 0.5; }
+    .nav-avatar { width: 48px; height: 48px; border-radius: 50%; }
+
+    /* ── Page header ── */
+    .page-wrap {
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: calc(102px + 80px) 48px 100px;
+    }
+    .page-title {
+      font-size: 70px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── Grid ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 532px);
+      column-gap: 54px;
+      row-gap: 80px;
+    }
+
+    .project-card {
+      display: block;
+      width: 532px;
+      height: 494px;
+      position: relative;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover { opacity: 0.7; }
+
+    /* Vertical divider between cards 1-2 and 2-3 in each row */
+    .project-card:nth-child(3n+2)::before,
+    .project-card:nth-child(3n)::before {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(17, 17, 17, 1);
+    }
+
+    .project-card-thumb {
+      width: 532px;
+      height: 337px;
+      border-radius: 12px;
+      background: #e8e8e8;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .project-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      letter-spacing: 0.2px;
+    }
+
+    .project-card-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 30px;
+    }
+    .project-card-tag {
+      padding: 0 10px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      background: #999;
+      color: #fff;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: capitalize;
+    }
+    .project-card-date {
+      font-size: 13px;
+      color: #999;
+      font-weight: 400;
+    }
+
+    /* ── Footer (copied from index) ── */
+    .footer {
+      background: #1a1a1a;
+      color: #fff;
+      height: 666px;
+      padding: 0;
+      position: relative;
+      z-index: 0;
+    }
+    .footer > .content-inner { height: 100%; position: relative; }
+    .footer .content-inner { padding-left: 110px; padding-right: 110px; max-width: 1800px; margin: 0 auto; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 186px; }
+    .footer-left { max-width: 55%; }
+    .footer-left h2 {
+      font-size: 80px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+    .footer-left p {
+      font-size: 18px;
+      line-height: 1.3;
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 60px;
+      text-transform: uppercase;
+    }
+    .footer-bottom-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+    .footer-btn-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .btn-footer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 167px;
+      height: 62px;
+      background: #FF7878;
+      color: #000;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .footer-btn-arrow {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      margin-left: -23px;
+      margin-top: -13px;
+      margin-bottom: -13px;
+      transition: transform 0.4s ease;
+    }
+    .btn-footer:hover + .footer-btn-arrow { transform: translateX(18px) rotate(45deg); }
+    .footer-right { display: flex; gap: 120px; }
+    .footer-right .footer-col { flex-shrink: 0; }
+    .footer-right .footer-col:nth-child(1) { width: 109px; }
+    .footer-right .footer-col:nth-child(2) { width: 200px; }
+    .footer-right .footer-col:nth-child(3) { width: 132px; }
+    .footer-col h4 {
+      font-size: 13px;
+      line-height: 1.3;
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .footer-col a {
+      font-size: 18px;
+      line-height: 1.3;
+      color: #fff;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: #999; }
+    .footer-col .ext-link { display: inline-flex; align-items: center; gap: 6px; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: absolute;
+      bottom: 120px;
+      left: 110px;
+      right: 110px;
+    }
+    .footer-copy {
+      font-size: 24px;
+      line-height: 1;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .scroll-top { cursor: pointer; transition: opacity 0.3s; }
+    .scroll-top img { width: 80px; height: 80px; }
+    .scroll-top:hover { opacity: 0.7; }
+
+    /* ── Scroll Animations ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Menu Drawer ── */
+    .menu-trigger {
+      width: 48px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .menu-overlay.open { opacity: 1; pointer-events: auto; }
+    .menu-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: clamp(640px, 48vw, 820px);
+      background: #FF7878;
+      z-index: 210;
+      transform: translateX(calc(100% + 12px));
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      border-radius: 24px;
+    }
+    .menu-drawer.open { transform: translateX(0); }
+    .menu-close {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.35);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .menu-close:hover { background: rgba(0, 0, 0, 0.55); }
+    .drawer-menu {
+      position: absolute;
+      top: 120px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .drawer-menu a {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 70px;
+      color: #000;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity 0.25s;
+    }
+    .drawer-menu a:hover { opacity: 0.7; }
+    .drawer-menu .num {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      width: 18px;
+    }
+    .drawer-menu .label {
+      font-size: 70px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+      display: inline-block;
+      margin-top: -0.18em;
+      margin-bottom: -0.18em;
+    }
+    .drawer-info {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .drawer-info-block h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    .drawer-info-block p,
+    .drawer-info-block a {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #000;
+      font-weight: 400;
+    }
+    .drawer-socials { display: flex; gap: 12px; margin-top: 12px; }
+    .drawer-socials a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      transition: transform 0.25s;
+    }
+    .drawer-socials a:hover { transform: scale(1.1); }
+
+    /* ── App store modal ── */
+    .app-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-modal.open { display: flex; }
+    .app-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.2s ease;
+    }
+    .app-modal-card {
+      position: relative;
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .app-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #f4f4f4;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .app-modal-close:hover { background: #e0e0e0; }
+    .app-modal-card h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .app-modal-card p {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+    .app-modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 56px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      font-family: inherit;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .store-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .store-btn svg { flex-shrink: 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1799px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); row-gap: 60px; column-gap: 32px; }
+      .project-card { width: 100%; height: auto; }
+      .project-card::before { display: none; }
+      .project-card-thumb { width: 100%; aspect-ratio: 600 / 380; height: auto; }
+      .page-title { font-size: 48px; }
+    }
+    @media (max-width: 768px) {
+      nav:not(.drawer-menu) { height: 60px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-avatar { width: 32px; height: 32px; }
+      .menu-trigger { width: 32px; height: 32px; margin-right: -8px; }
+      .nav-logo img { height: 18px; }
+      .menu-drawer { width: calc(100% - 24px); border-radius: 24px; }
+      .drawer-menu { left: 32px; right: 32px; top: 120px; gap: 40px; }
+      .drawer-info { left: 32px; right: 32px; bottom: 40px; }
+      .drawer-menu a { height: auto; }
+      .drawer-menu .label { font-size: 36px; }
+      .menu-close { top: 20px; right: 20px; width: 32px; height: 32px; }
+      .page-wrap { padding: calc(60px + 40px) 20px 60px; }
+      .page-title { font-size: 32px; margin-bottom: 32px; }
+      .project-grid { grid-template-columns: 1fr; gap: 40px; }
+      .project-card h3 { font-size: 18px; margin-bottom: 24px; }
+      .project-card-tags { margin-bottom: 24px; }
+      .footer { height: auto; }
+      .footer > .content-inner { padding-top: 80px; padding-bottom: 60px; height: auto; }
+      .footer .content-inner { padding-left: 20px; padding-right: 20px; }
+      .footer-main { flex-direction: column-reverse; gap: 60px; padding-top: 0; }
+      .footer-left { max-width: 100%; }
+      .footer-left h2 { font-size: 36px; margin-bottom: 16px; }
+      .footer-left p { font-size: 14px; margin-bottom: 0; }
+      .btn-footer { width: 130px; height: 46px; font-size: 12px; }
+      .footer-btn-arrow { width: 65px; height: 65px; margin-left: -18px; margin-top: -10px; margin-bottom: -10px; }
+      .footer-right { flex-direction: column; gap: 32px; }
+      .footer-right .footer-col, .footer-right .footer-col:nth-child(1), .footer-right .footer-col:nth-child(2), .footer-right .footer-col:nth-child(3) { width: auto; }
+      .footer-col h4 { font-size: 11px; margin-bottom: 12px; }
+      .footer-col a { font-size: 14px; }
+      .footer-col ul { gap: 10px; }
+      .footer-bottom { position: static; margin-top: 60px; flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; }
+      .footer-copy { font-size: 16px; }
+      .scroll-top img { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="road_logo.svg" alt="ROAD"></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html#service">SERVICE</a></li>
+          <li><a href="project.html">PROJECT</a></li>
+          <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+        <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+          <svg class="nav-avatar" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="24" fill="#CCCCCC"/><rect x="24" y="16" width="10" height="2" fill="white"/><rect x="14" y="30" width="10" height="2" fill="white"/><rect x="14" y="23" width="20" height="2" fill="white"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-wrap">
+    <h1 class="page-title fade-up">PROJECT</h1>
+
+    <div class="project-grid">
+
+      <a href="https://www.dnocm.co.kr/" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project1.png" alt="디앤오씨엠 D&amp;O CM"></div>
+        <h3>디앤오씨엠 D&amp;O CM</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-youngpoong.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project2.png" alt="영풍"></div>
+        <h3>영풍</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="https://www.hitejinrobeverage.com/ko" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project3.png" alt="하이트진로음료"></div>
+        <h3>하이트진로음료</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+          <span class="project-card-tag">Subpage</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="project-jeju.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project4.png" alt="제주창조경제혁신센터"></div>
+        <h3>제주창조경제혁신센터</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="https://www.eumhc.com/" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project5.png" alt="이음헬스케어"></div>
+        <h3>이음헬스케어</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="#" data-app data-name="아실" data-desc="아파트 실거래가 부동산 앱 · 어디서 받으시겠어요?" data-play="https://play.google.com/store/apps/details?id=kr.co.koreachart.city&hl=ko" data-apple="https://apps.apple.com/us/app/%EC%95%84%ED%8C%8C%ED%8A%B8-%EC%8B%A4%EA%B1%B0%EB%9E%98%EA%B0%80-%EB%B6%80%EB%8F%99%EC%82%B0/id1202245754" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="아실.png" alt="아실"></div>
+        <h3>아실</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="project-miryang.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project7.png" alt="밀양소통협력센터"></div>
+        <h3>밀양소통협력센터</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-studio.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project8.jpg" alt="스튜디오 글로벌 랜딩페이지"></div>
+        <h3>스튜디오 글로벌 랜딩페이지</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-lawbalance.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project9.png" alt="LAWBALANCE 회계서비스"></div>
+        <h3>LAWBALANCE 회계서비스</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="#" data-app data-name="크리" data-desc="중고 명품 비교 견적 서비스 · 어디서 받으시겠어요?" data-play="https://play.google.com/store/apps/details?id=kr.co.criee&hl=ko" data-apple="https://apps.apple.com/kr/app/%ED%81%AC%EB%A6%AC/id6504377242" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project10.png" alt="크리 중고 명품 비교 견적 서비스"></div>
+        <h3>크리 중고 명품 비교 견적 서비스</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-jisan.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project11.png" alt="지산손해사정법인"></div>
+        <h3>지산손해사정법인</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-getterx.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project12.png" alt="GETTER-X 스마트안경"></div>
+        <h3>GETTER-X 스마트안경</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="project-gangnam.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project13.png" alt="강남 애플 클리닉"></div>
+        <h3>강남 애플 클리닉</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-careerstep.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="커리어.png" alt="CAREER STEP"></div>
+        <h3>CAREER STEP</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-jeonju.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project15.png" alt="전주천년한지관"></div>
+        <h3>전주천년한지관</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="https://mxschool.kr/" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project16.png" alt="동아 MX SCHOOL"></div>
+        <h3>동아 MX SCHOOL</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-eulerfx.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project17.png" alt="eulerFX"></div>
+        <h3>eulerFX</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-vesta.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project18.png" alt="VESTA"></div>
+        <h3>VESTA</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+<a href="project-paygen.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project19.png" alt="PAYGEN"></div>
+        <h3>PAYGEN</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+      <a href="project-aha.html" class="project-card fade-up">
+        <div class="project-card-thumb"><img src="project20.png" alt="사무실 중개 전문 아하 리얼티"></div>
+        <h3>사무실 중개 전문 아하 리얼티</h3>
+        <div class="project-card-tags">
+          <span class="project-card-tag">Renewal</span>
+          <span class="project-card-tag">Website</span>
+        </div>
+        <div class="project-card-date">2nd. Feb. 2026</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="content-inner">
+      <div class="footer-main">
+        <div class="footer-left fade-up">
+          <h2>LET'S GET IN TOUCH</h2>
+          <p>GROW YOUR BUSINESS THROUGH DESIGN.</p>
+        </div>
+        <div class="footer-right fade-right">
+          <div class="footer-col">
+            <h4>Menu</h4>
+            <ul>
+              <li><a href="index.html#service">SERVICE</a></li>
+              <li><a href="contact.html">CONTACT US</a></li>
+              <li><a href="project.html">PROJECT</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:gil_0102@naver.com">gil_0102@naver.com</a></li>
+              <li><a href="#">GWANGJIN-GU, SEOUL,<br>REPUBLIC OF KOREA</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#" class="ext-link">INSTAGRAM ↗</a></li>
+              <li><a href="#" class="ext-link">BEHANCE ↗</a></li>
+              <li><a href="#" class="ext-link">BLOG ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <div class="footer-btn-wrap">
+            <a href="contact.html" class="btn-footer">CONTACT US</a>
+            <img src="arrow-rightbtn.svg" alt="arrow" class="footer-btn-arrow">
+          </div>
+          <div class="footer-copy">&copy;2026 ROADONEZERO</div>
+        </div>
+        <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <img src="arrow footer.svg" alt="scroll to top">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App store modal (generic) -->
+  <div class="app-modal" id="appModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="app-modal-overlay" id="appModalOverlay"></div>
+    <div class="app-modal-card">
+      <button class="app-modal-close" id="appModalClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h3 id="appModalName"></h3>
+      <p id="appModalDesc"></p>
+      <div class="app-modal-buttons">
+        <a id="appModalPlay" href="#" target="_blank" rel="noopener" class="store-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3.609 1.814 13.792 12 3.61 22.186a1 1 0 0 1-.609-.92V2.734a1 1 0 0 1 .608-.92zM14.5 12.708l2.404 2.404-10.94 6.32 8.536-8.724zm0-1.416-8.536-8.724 10.94 6.32-2.404 2.404zm6.69 1.054-3.286 1.898-2.71-2.71 2.71-2.71 3.286 1.898a.997.997 0 0 1 0 1.624z"/></svg>
+          GOOGLE PLAY
+        </a>
+        <a id="appModalApple" href="#" target="_blank" rel="noopener" class="store-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          APP STORE
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Drawer -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true">
+    <button class="menu-close" id="menuClose" aria-label="Close menu">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="drawer-menu">
+      <a href="index.html"><span class="num">01</span><span class="label">HOME</span></a>
+      <a href="index.html#service"><span class="num">02</span><span class="label">SERVICE</span></a>
+      <a href="project.html"><span class="num">03</span><span class="label">PROJECT</span></a>
+      <a href="contact.html"><span class="num">04</span><span class="label">CONTACT US</span></a>
+    </nav>
+    <div class="drawer-info">
+      <div class="drawer-info-block">
+        <h4>MAIL</h4>
+        <a href="mailto:gil_0102@naver.com">gil_0102@naver.com</a>
+      </div>
+      <div class="drawer-info-block">
+        <h4>ADRESS</h4>
+        <p>GWANGJIN-GU, SEOUL,<br>REPUBLIC OF KOREA</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up, .fade-right').forEach(el => observer.observe(el));
+
+    // App store smart redirect (device-aware; desktop -> modal)
+    (function() {
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const modal = document.getElementById('appModal');
+      const overlay = document.getElementById('appModalOverlay');
+      const closeBtn = document.getElementById('appModalClose');
+      const nameEl = document.getElementById('appModalName');
+      const descEl = document.getElementById('appModalDesc');
+      const playLink = document.getElementById('appModalPlay');
+      const appleLink = document.getElementById('appModalApple');
+      const openModal = (name, desc, play, apple) => {
+        nameEl.textContent = name;
+        descEl.textContent = desc;
+        playLink.href = play;
+        appleLink.href = apple;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      overlay.addEventListener('click', closeModal);
+      closeBtn.addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      document.querySelectorAll('[data-app]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const play = el.dataset.play;
+          const apple = el.dataset.apple;
+          if (isIOS && apple) window.open(apple, '_blank', 'noopener');
+          else if (isAndroid && play) window.open(play, '_blank', 'noopener');
+          else openModal(el.dataset.name || '', el.dataset.desc || '어디서 받으시겠어요?', play, apple);
+        });
+      });
+    })();
+
+    // Menu drawer
+    (function() {
+      const trigger = document.getElementById('menuTrigger');
+      const drawer = document.getElementById('menuDrawer');
+      const overlay = document.getElementById('menuOverlay');
+      const closeBtn = document.getElementById('menuClose');
+      const open = () => {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const close = () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      trigger.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    })();
+  </script>
+</body>
+</html>

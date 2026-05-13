@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>밍꾸쟁꾸 | CONTACT</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', 'Pretendard', sans-serif;
+      color: #1a1a1a;
+      line-height: 1.5;
+      background: #fff;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Nav ── */
+    nav:not(.drawer-menu) {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 102px;
+      z-index: 100;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1860px;
+      padding: 0 30px;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo { display: inline-flex; align-items: center; }
+    .nav-logo img { height: 24px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 100px; }
+    .nav-links { display: flex; gap: 80px; list-style: none; }
+    .nav-links a {
+      font-size: 18px;
+      font-weight: 500;
+      color: #1a1a1a;
+      letter-spacing: 0.5px;
+      transition: opacity 0.3s;
+    }
+    .nav-links a:hover { opacity: 0.5; }
+    .nav-avatar { width: 48px; height: 48px; border-radius: 50%; }
+
+    /* ── Page header ── */
+    .page-wrap {
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: calc(102px + 80px) 48px 100px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) minmax(640px, 1.4fr);
+      gap: 120px;
+      align-items: start;
+    }
+
+    .contact-title {
+      font-size: 70px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
+
+    /* ── Form ── */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+    .field-label .required {
+      color: #FF7261;
+      margin-left: 4px;
+      font-size: 18px;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      background: #F4F4F4;
+      border: none;
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-size: 16px;
+      font-family: inherit;
+      color: #1a1a1a;
+      transition: background 0.2s;
+    }
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #999;
+      font-weight: 300;
+    }
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      background: #ececec;
+    }
+    .field-textarea {
+      min-height: 320px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Pill options */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pill-option {
+      padding: 0 22px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #1a1a1a;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-option:hover { background: #f4f4f4; }
+    .pill-option.active {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    /* Budget input with suffix */
+    .budget-wrap {
+      position: relative;
+    }
+    .budget-wrap .field-input { padding-right: 48px; }
+    .budget-suffix {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      pointer-events: none;
+    }
+
+    /* Form footer */
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .agree-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .agree-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .agree-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #1a1a1a;
+      cursor: pointer;
+    }
+    .agree-check span {
+      font-size: 15px;
+      color: #1a1a1a;
+    }
+    .policy-link {
+      font-size: 15px;
+      color: #1a1a1a;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .policy-link:hover { opacity: 0.6; }
+    .btn-submit {
+      width: 220px;
+      height: 60px;
+      border-radius: 50px;
+      border: 1px solid #1a1a1a;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-submit:hover {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    /* ── Footer (shared) ── */
+    .footer {
+      background: #1a1a1a;
+      color: #fff;
+      height: 666px;
+      padding: 0;
+      position: relative;
+      z-index: 0;
+    }
+    .footer > .content-inner { height: 100%; position: relative; }
+    .footer .content-inner { padding-left: 110px; padding-right: 110px; max-width: 1800px; margin: 0 auto; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 186px; }
+    .footer-left { max-width: 55%; }
+    .footer-left h2 {
+      font-size: 80px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+    .footer-left p {
+      font-size: 18px;
+      line-height: 1.3;
+      color: #888;
+      font-weight: 300;
+      margin-bottom: 60px;
+      text-transform: uppercase;
+    }
+    .footer-bottom-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+    .footer-btn-wrap {
+      display: flex;
+      align-items: center;
+    }
+    .btn-footer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 167px;
+      height: 62px;
+      background: #FF7878;
+      color: #000;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .footer-btn-arrow {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      margin-left: -23px;
+      margin-top: -13px;
+      margin-bottom: -13px;
+      transition: transform 0.4s ease;
+    }
+    .btn-footer:hover + .footer-btn-arrow { transform: translateX(18px) rotate(45deg); }
+    .footer-right { display: flex; gap: 120px; }
+    .footer-right .footer-col { flex-shrink: 0; }
+    .footer-right .footer-col:nth-child(1) { width: 109px; }
+    .footer-right .footer-col:nth-child(2) { width: 200px; }
+    .footer-right .footer-col:nth-child(3) { width: 132px; }
+    .footer-col h4 {
+      font-size: 13px;
+      line-height: 1.3;
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .footer-col a {
+      font-size: 18px;
+      line-height: 1.3;
+      color: #fff;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: #999; }
+    .footer-col .ext-link { display: inline-flex; align-items: center; gap: 6px; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: absolute;
+      bottom: 120px;
+      left: 110px;
+      right: 110px;
+    }
+    .footer-copy {
+      font-size: 24px;
+      line-height: 1;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .scroll-top { cursor: pointer; transition: opacity 0.3s; }
+    .scroll-top img { width: 80px; height: 80px; }
+    .scroll-top:hover { opacity: 0.7; }
+
+    /* ── Menu Drawer (shared) ── */
+    .menu-trigger {
+      width: 48px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .menu-overlay.open { opacity: 1; pointer-events: auto; }
+    .menu-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: clamp(640px, 48vw, 820px);
+      background: #FF7878;
+      z-index: 210;
+      transform: translateX(calc(100% + 12px));
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      border-radius: 24px;
+    }
+    .menu-drawer.open { transform: translateX(0); }
+    .menu-close {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.35);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .menu-close:hover { background: rgba(0, 0, 0, 0.55); }
+    .drawer-menu {
+      position: absolute;
+      top: 120px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .drawer-menu a {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 70px;
+      color: #000;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity 0.25s;
+    }
+    .drawer-menu a:hover { opacity: 0.7; }
+    .drawer-menu .num {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      width: 18px;
+    }
+    .drawer-menu .label {
+      font-size: 70px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+      display: inline-block;
+      margin-top: -0.18em;
+      margin-bottom: -0.18em;
+    }
+    .drawer-info {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .drawer-info-block h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    .drawer-info-block p,
+    .drawer-info-block a {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #000;
+      font-weight: 400;
+    }
+    .drawer-socials { display: flex; gap: 12px; margin-top: 12px; }
+    .drawer-socials a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      transition: transform 0.25s;
+    }
+    .drawer-socials a:hover { transform: scale(1.1); }
+
+    /* ── Privacy policy modal ── */
+    .policy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .policy-modal.open { display: flex; }
+    .policy-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .policy-modal-card {
+      position: relative;
+      background: #fff;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 40px;
+      animation: popIn 0.22s ease;
+    }
+    .policy-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #f4f4f4;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .policy-modal-close:hover { background: #e0e0e0; }
+    .policy-modal-card h2 {
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .policy-box {
+      border: 1px solid #eeeeee;
+      border-radius: 0;
+      padding: 20px;
+    }
+    .policy-section { margin-bottom: 28px; }
+    .policy-section:last-child { margin-bottom: 0; }
+    .policy-section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+    .policy-section p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #888;
+      font-weight: 400;
+    }
+    .policy-section p + p { margin-top: 14px; }
+
+    @media (max-width: 768px) {
+      .policy-modal-card { padding: 24px; }
+      .policy-modal-card h2 { font-size: 20px; margin-bottom: 24px; }
+    }
+
+    /* ── Animations ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .contact-title { font-size: 48px; }
+    }
+    @media (max-width: 768px) {
+      nav:not(.drawer-menu) { height: 60px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-avatar { width: 32px; height: 32px; }
+      .menu-trigger { width: 32px; height: 32px; margin-right: -8px; }
+      .nav-logo img { height: 18px; }
+      .menu-drawer { width: calc(100% - 24px); border-radius: 24px; }
+      .drawer-menu { left: 32px; right: 32px; top: 120px; gap: 40px; }
+      .drawer-info { left: 32px; right: 32px; bottom: 40px; }
+      .drawer-menu a { height: auto; }
+      .drawer-menu .label { font-size: 36px; }
+      .menu-close { top: 20px; right: 20px; width: 32px; height: 32px; }
+
+      .page-wrap { padding: calc(60px + 40px) 20px 60px; }
+      .contact-title { font-size: 44px; }
+      .contact-form { gap: 32px; }
+      .pill-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .pill-option { padding: 0 8px; height: 36px; font-size: 12px; justify-content: center; text-align: center; }
+      .field-row { grid-template-columns: 1fr; gap: 32px; }
+      .field-textarea { min-height: 200px; }
+      .form-footer { flex-direction: column; align-items: stretch; gap: 24px; }
+      .btn-submit { width: 100%; }
+
+      .footer { height: auto; }
+      .footer > .content-inner { padding-top: 80px; padding-bottom: 60px; height: auto; }
+      .footer .content-inner { padding-left: 20px; padding-right: 20px; }
+      .footer-main { flex-direction: column-reverse; gap: 60px; padding-top: 0; }
+      .footer-left { max-width: 100%; }
+      .footer-left h2 { font-size: 36px; margin-bottom: 16px; }
+      .footer-left p { font-size: 14px; margin-bottom: 0; }
+      .btn-footer { width: 130px; height: 46px; font-size: 12px; }
+      .footer-btn-arrow { width: 65px; height: 65px; margin-left: -18px; margin-top: -10px; margin-bottom: -10px; }
+      .footer-right { flex-direction: column; gap: 32px; }
+      .footer-right .footer-col, .footer-right .footer-col:nth-child(1), .footer-right .footer-col:nth-child(2), .footer-right .footer-col:nth-child(3) { width: auto; }
+      .footer-col h4 { font-size: 11px; margin-bottom: 12px; }
+      .footer-col a { font-size: 14px; }
+      .footer-col ul { gap: 10px; }
+      .footer-bottom { position: static; margin-top: 60px; flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; }
+      .footer-copy { font-size: 16px; }
+      .scroll-top img { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="road_logo.svg" alt="ROAD"></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html#service">SERVICE</a></li>
+          <li><a href="project.html">PROJECT</a></li>
+          <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+        <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+          <svg class="nav-avatar" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="24" fill="#CCCCCC"/><rect x="24" y="16" width="10" height="2" fill="white"/><rect x="14" y="30" width="10" height="2" fill="white"/><rect x="14" y="23" width="20" height="2" fill="white"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-wrap">
+    <div class="contact-layout">
+      <div class="contact-left fade-up">
+        <h1 class="contact-title">TELL ME<br>EVERYTHING<br>ABOUT<br>THE PROJECT</h1>
+      </div>
+
+      <form class="contact-form fade-up" id="contactForm" novalidate>
+        <input type="hidden" name="project_types" id="projectTypes">
+        <div class="field-group">
+          <span class="field-label">CHOOSE PROJECT <span class="required">*</span></span>
+          <div class="pill-group" id="pillGroup">
+            <button type="button" class="pill-option">반응형웹디자인</button>
+            <button type="button" class="pill-option">쇼핑몰 디자인</button>
+            <button type="button" class="pill-option">앱디자인</button>
+            <button type="button" class="pill-option">컨텐츠디자인</button>
+            <button type="button" class="pill-option">피피티디자인</button>
+            <button type="button" class="pill-option">기타</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="name">NAME &amp; COMPANY <span class="required">*</span></label>
+            <input class="field-input" type="text" id="name" name="name" placeholder="이름이나 회사명" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="phone">PHONE <span class="required">*</span></label>
+            <input class="field-input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="email">YOUR MAIL <span class="required">*</span></label>
+            <input class="field-input" type="email" id="email" name="email" placeholder="john@gmail.com" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="budget">BUDGET</label>
+            <div class="budget-wrap">
+              <input class="field-input" type="text" id="budget" name="budget" placeholder="프로젝트 예산">
+              <span class="budget-suffix">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="details">DETAILS <span class="required">*</span></label>
+          <textarea class="field-textarea" id="details" name="details" placeholder="프로젝트에 대한 내용을 자세히 작성해주세요.&#10;EX) 프로젝트 제목, 목적, 레퍼런스 사이트 등" required></textarea>
+        </div>
+
+        <div class="form-footer">
+          <div class="agree-wrap">
+            <label class="agree-check">
+              <input type="checkbox" id="agree" required>
+              <span>개인정보 수집이용 동의</span>
+            </label>
+            <a href="#" id="policyLink" class="policy-link">전문보기</a>
+          </div>
+          <button type="submit" class="btn-submit">SUBMIT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="content-inner">
+      <div class="footer-main">
+        <div class="footer-left fade-up">
+          <h2>LET'S GET IN TOUCH</h2>
+          <p>GROW YOUR BUSINESS THROUGH DESIGN.</p>
+        </div>
+        <div class="footer-right fade-right">
+          <div class="footer-col">
+            <h4>Menu</h4>
+            <ul>
+              <li><a href="index.html#service">SERVICE</a></li>
+              <li><a href="contact.html">CONTACT US</a></li>
+              <li><a href="project.html">PROJECT</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:gil_0102@naver.com">gil_0102@naver.com</a></li>
+              <li><a href="#">GWANGJIN-GU, SEOUL,<br>REPUBLIC OF KOREA</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#" class="ext-link">INSTAGRAM ↗</a></li>
+              <li><a href="#" class="ext-link">BEHANCE ↗</a></li>
+              <li><a href="#" class="ext-link">BLOG ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <div class="footer-btn-wrap">
+            <a href="contact.html" class="btn-footer">CONTACT US</a>
+            <img src="arrow-rightbtn.svg" alt="arrow" class="footer-btn-arrow">
+          </div>
+          <div class="footer-copy">&copy;2026 ROADONEZERO</div>
+        </div>
+        <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <img src="arrow footer.svg" alt="scroll to top">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Menu Drawer -->
+  <!-- Privacy policy modal -->
+  <div class="policy-modal" id="policyModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="policy-modal-overlay" id="policyModalOverlay"></div>
+    <div class="policy-modal-card">
+      <button class="policy-modal-close" id="policyModalClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2>전문보기</h2>
+      <div class="policy-box">
+        <div class="policy-section">
+          <h3>개인정보 수집이용에 대한 동의</h3>
+          <p>클라이언트의 소중한 개인정보는 다음과 같은 정책에 따라 수집 및 이용됩니다. ROAD에서는 해당 목적에 연관되는 개인정보만을 수집하며, 수집된 정보를 투명하고 안전하게 보호 관리할 것을 약속합니다. 이에 개인정보 수집 및 이용에 대한 동의를 구합니다.</p>
+        </div>
+        <div class="policy-section">
+          <h3>개인정보의 수집·이용 목적</h3>
+          <p>클라이언트의 프로젝트에 대한 견적, 기간 등의 문의에 대한 정보가 보다 정확한 답변을 위해 수집됩니다.</p>
+        </div>
+        <div class="policy-section">
+          <h3>수집항목</h3>
+          <p>프로젝트 종류, 회사명, 연락처, 이메일, 예산, 프로젝트 상세내용</p>
+        </div>
+        <div class="policy-section">
+          <h3>동의를 거부할 권리 및 동의를 거부할 경우의 이익</h3>
+          <p>위 개인정보 중 필수적 정보의 수집·이용에 관한 동의는 견적문의를 위하여 필수적이므로, 위 사항에 동의하셔야만 견적문의가 가능합니다.</p>
+          <p>위 개인정보 중 선택적 정보의 수집·이용에 관한 동의는 거부하실 수 있으며, 다만 동의하지 않으시는 경우 견적문의시 불이익을 받으실 수 있으며, 「동의하지 않음」을 선택한 후 본인이 등록한 선택적 정보에 대해서는 수집·이용에 대해 동의한 것으로 간주합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true">
+    <button class="menu-close" id="menuClose" aria-label="Close menu">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="drawer-menu">
+      <a href="index.html"><span class="num">01</span><span class="label">HOME</span></a>
+      <a href="index.html#service"><span class="num">02</span><span class="label">SERVICE</span></a>
+      <a href="project.html"><span class="num">03</span><span class="label">PROJECT</span></a>
+      <a href="contact.html"><span class="num">04</span><span class="label">CONTACT US</span></a>
+    </nav>
+    <div class="drawer-info">
+      <div class="drawer-info-block">
+        <h4>MAIL</h4>
+        <a href="mailto:gil_0102@naver.com">gil_0102@naver.com</a>
+      </div>
+      <div class="drawer-info-block">
+        <h4>ADRESS</h4>
+        <p>GWANGJIN-GU, SEOUL,<br>REPUBLIC OF KOREA</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up, .fade-right').forEach(el => observer.observe(el));
+
+    // Pill multi-select
+    document.querySelectorAll('#pillGroup .pill-option').forEach(btn => {
+      btn.addEventListener('click', () => btn.classList.toggle('active'));
+    });
+
+    // EmailJS init + form submission
+    (function() {
+      emailjs.init({ publicKey: 'tfp9yHzYTlR6Vd-G3' });
+      const form = document.getElementById('contactForm');
+      const submitBtn = form.querySelector('.btn-submit');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Collect selected pill options into the hidden input
+        const selected = Array.from(form.querySelectorAll('.pill-option.active'))
+          .map(b => b.textContent.trim())
+          .join(', ');
+        document.getElementById('projectTypes').value = selected;
+        const original = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중...';
+        emailjs.sendForm('service_idar5fk', 'template_kodzpdp', form)
+          .then(() => {
+            alert('문의가 정상적으로 전송되었습니다. 감사합니다.');
+            form.reset();
+            form.querySelectorAll('.pill-option.active').forEach(b => b.classList.remove('active'));
+          })
+          .catch((err) => {
+            console.error('EmailJS error:', err);
+            alert('전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+          })
+          .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = original;
+          });
+      });
+    })();
+
+    // Privacy policy modal
+    (function() {
+      const modal = document.getElementById('policyModal');
+      const link = document.getElementById('policyLink');
+      const overlay = document.getElementById('policyModalOverlay');
+      const closeBtn = document.getElementById('policyModalClose');
+      const open = (e) => {
+        e.preventDefault();
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const close = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      link.addEventListener('click', open);
+      overlay.addEventListener('click', close);
+      closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+
+    // Menu drawer
+    (function() {
+      const trigger = document.getElementById('menuTrigger');
+      const drawer = document.getElementById('menuDrawer');
+      const overlay = document.getElementById('menuOverlay');
+      const closeBtn = document.getElementById('menuClose');
+      const open = () => {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const close = () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      trigger.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    })();
+  </script>
+</body>
+</html>
