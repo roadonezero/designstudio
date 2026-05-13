@@ -815,15 +815,24 @@
       const submitBtn = form.querySelector('.btn-submit');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        // Collect selected pill options into the hidden input
-        const selected = Array.from(form.querySelectorAll('.pill-option.active'))
+        const projectTypes = Array.from(form.querySelectorAll('.pill-option.active'))
           .map(b => b.textContent.trim())
           .join(', ');
-        document.getElementById('projectTypes').value = selected;
+        const params = {
+          project_types: projectTypes,
+          name: form.name.value,
+          phone: form.phone.value,
+          email: form.email.value,
+          budget: form.budget.value,
+          details: form.details.value,
+          detail: form.details.value,
+          time: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
+        };
+        console.log('EmailJS sending:', params);
         const original = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = '전송 중...';
-        emailjs.sendForm('service_idar5fk', 'template_kodzpdp', form)
+        emailjs.send('service_idar5fk', 'template_kodzpdp', params)
           .then(() => {
             alert('문의가 정상적으로 전송되었습니다. 감사합니다.');
             form.reset();
