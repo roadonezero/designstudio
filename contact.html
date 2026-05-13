@@ -815,21 +815,31 @@
       const submitBtn = form.querySelector('.btn-submit');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        const projectTypes = Array.from(form.querySelectorAll('.pill-option.active'))
+          .map(b => b.textContent.trim())
+          .join(', ');
+        const name = form.name.value.trim();
+        const phone = form.phone.value.trim();
+        const email = form.email.value.trim();
+        const details = form.details.value.trim();
+        if (!projectTypes) { alert('프로젝트 종류를 1개 이상 선택해주세요.'); return; }
+        if (!name) { alert('이름/회사명을 입력해주세요.'); form.name.focus(); return; }
+        if (!phone) { alert('연락처를 입력해주세요.'); form.phone.focus(); return; }
+        if (!email) { alert('이메일을 입력해주세요.'); form.email.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('올바른 이메일 형식이 아닙니다.'); form.email.focus(); return; }
+        if (!details) { alert('프로젝트 상세 내용을 입력해주세요.'); form.details.focus(); return; }
         if (!document.getElementById('agree').checked) {
           alert('개인정보 수집이용에 동의해주세요.');
           return;
         }
-        const projectTypes = Array.from(form.querySelectorAll('.pill-option.active'))
-          .map(b => b.textContent.trim())
-          .join(', ');
         const params = {
           project_types: projectTypes,
-          name: form.name.value,
-          phone: form.phone.value,
-          email: form.email.value,
+          name: name,
+          phone: phone,
+          email: email,
           budget: form.budget.value,
-          details: form.details.value,
-          detail: form.details.value,
+          details: details,
+          detail: details,
           time: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
         };
         console.log('EmailJS sending:', params);
